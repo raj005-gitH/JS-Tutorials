@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Listener</title>
+  </head>
+  <body>
+    <button id="btn">count</button>
+    <p>Count:<p id="count">0</p></p>
+  </body>
+  <script>
+    const btn = document.getElementById("btn");
+    const para = document.getElementById("count");
+
+    let val = 0;
+
+    btn.addEventListener("click", () => {
+        btn.style.color = "red";
+        para.innerText = ++val;
+    });
+     
+    console.log(btn);
+
+    
+  </script>
+</html>

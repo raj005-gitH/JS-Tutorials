@@ -1,0 +1,89 @@
+<!-- Created a Todo list and implemented features like add elements, reset list and line through -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo List</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-96">
+
+    <h2 class="text-2xl font-bold text-center mb-6">Todo List</h2>
+
+    <div class="flex gap-2 mb-4">
+        <input 
+        type="text" 
+        id="taskname" 
+        placeholder="Enter a task!"
+        class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        >
+
+        <button 
+        id="addtaskbtn"
+        class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition">
+        Add
+        </button>
+    </div>
+
+    <ul id="list" class="space-y-2 mb-4">
+    </ul>
+
+    <button 
+    id="resetbtn"
+    class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+    Reset
+    </button>
+
+</div>
+
+</body>
+
+<script>
+
+const btn = document.getElementById("addtaskbtn");
+
+btn.addEventListener("click", function() {
+
+    let listItems = document.createElement("li");
+
+    let inputVal = document.getElementById("taskname").value;
+
+    let newTask = document.createTextNode(inputVal);
+
+    listItems.appendChild(newTask);
+
+    listItems.className = "bg-gray-200 p-2 rounded";
+
+    document.getElementById("list").appendChild(listItems);
+
+    document.getElementById("taskname").value = "";
+
+})
+
+
+const resetBtn = document.getElementById("resetbtn");
+const ul = document.getElementById("list");
+
+resetBtn.addEventListener("click", function() {
+
+    ul.innerHTML = "";
+
+})
+
+list.addEventListener("click", function(e) {
+    if(e.target.tagName === "LI") {
+        e.target.style.textDecoration = "line-through";
+    }
+})
+
+</script>
+
+</html>
